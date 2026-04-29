@@ -20,7 +20,12 @@ MuseVCheckPointDir = os.path.join(
 )
 
 import sys
-sys.path.insert(0,f'{comfy_path}/custom_nodes/ComfyUI-MuseTalk')
+# Ensure the local node directory is on sys.path so the `musetalk` package
+# (a sibling directory) can be imported when ComfyUI loads this file.
+this_dir = os.path.dirname(__file__)
+this_dir = os.path.abspath(this_dir)
+if this_dir not in sys.path:
+    sys.path.insert(0, this_dir)
 
 from musetalk.utils.utils import get_file_type,get_video_fps,datagen
 from musetalk.utils.preprocessing import get_landmark_and_bbox,read_imgs,coord_placeholder

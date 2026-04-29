@@ -23,6 +23,13 @@ mim install "mmdet>=3.1.0"
 mim install "mmpose>=1.1.0" 
 ```
 
+If this does not work you can use the following command to install these packages:    
+```bash
+pip install -U openmim
+pip install "setuptools<82.0.0"
+mim install mmcv --no-build-isolation
+```
+
 ### Download weights
 You can download weights manually as follows:
 
